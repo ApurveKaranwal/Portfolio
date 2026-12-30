@@ -12,8 +12,8 @@ Source code for [`apurve.xyz`](https://apurve.xyz) — the personal portfolio an
   - Academic coursework & embedded systems prototypes
   - Hela Labs Regional Ambassador role, recognition, education, and Medium article
   - Accessible resume download confirmation modal (`resume.pdf`)
-- **`contributions.html`** — Verified log of **22 merged upstream pull requests** with category filters and a one-click Copy Link button across:
-  - `kgateway-dev/kgateway` & `kgateway-dev/kgateway.dev` (11)
+- **`contributions.html`** — Verified log of **23 merged upstream pull requests** with category filters and a one-click Copy Link button across:
+  - `kgateway-dev/kgateway` & `kgateway-dev/kgateway.dev` (12)
   - `json-schema-org` (7)
   - `apple` (2)
   - `Project-HAMi/website` (1)

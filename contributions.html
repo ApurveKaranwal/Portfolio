@@ -124,15 +124,15 @@
 
         <!-- Category Filter Bar -->
         <div class="mt-8 flex flex-wrap justify-center gap-2.5" role="group" aria-label="Filter pull requests by category">
-            <button type="button" class="pr-filter-btn active" data-pr-filter="all" aria-pressed="true">All (22)</button>
-            <button type="button" class="pr-filter-btn" data-pr-filter="kgateway" aria-pressed="false">kgateway (11)</button>
+            <button type="button" class="pr-filter-btn active" data-pr-filter="all" aria-pressed="true">All (23)</button>
+            <button type="button" class="pr-filter-btn" data-pr-filter="kgateway" aria-pressed="false">kgateway (12)</button>
             <button type="button" class="pr-filter-btn" data-pr-filter="json-schema" aria-pressed="false">JSON Schema (7)</button>
             <button type="button" class="pr-filter-btn" data-pr-filter="apple" aria-pressed="false">Apple (2)</button>
             <button type="button" class="pr-filter-btn" data-pr-filter="hami" aria-pressed="false">Project-HAMi (1)</button>
             <button type="button" class="pr-filter-btn" data-pr-filter="devtools" aria-pressed="false">Dev Tools (1)</button>
         </div>
         <p id="pr-visible-count" class="mt-3 text-xs mono-tech" style="color: var(--color-accent-main); opacity: 0.9;" aria-live="polite">
-            Showing 22 of 22 merged PRs
+            Showing 23 of 23 merged PRs
         </p>
     </section>
 
@@ -541,6 +541,38 @@
                     </div>
                 </div>
                 <a href="https://github.com/kgateway-dev/kgateway.dev/pull/1223" target="_blank" rel="noopener noreferrer"
+                    class="pixel-btn-3d text-xs mono-tech font-bold px-3 py-2 text-center"
+                    style="background-color: var(--color-accent-secondary); color: var(--color-text-dark); text-decoration: none;">
+                    View Merged PR <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                </a>
+            </div>
+
+            <!-- KGateway Shared Types Parser & Multi-Tag / Type Alias Fix -->
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
+                style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-bold px-2 py-0.5 rounded" style="background-color:rgba(74, 222, 128, 0.15); color:#4ade80; border:1px solid #4ade80;">MERGED</span>
+                        <span class="text-xs font-bold" style="color:var(--color-accent-main);">PR #1090</span>
+                    </div>
+                    <h3 class="font-extrabold block mb-2 text-lg" style="color:var(--color-accent-secondary);">
+                        kgateway-dev/kgateway.dev
+                    </h3>
+                    <p class="text-sm font-semibold mb-2" style="color: var(--color-text-light);">
+                        fix(generate-shared-types): handle multi-tag fields, type aliases, and qualified links (#1089)
+                    </p>
+                    <p class="text-xs mb-4 opacity-80 leading-relaxed" style="color: var(--color-text-light);">
+                        Resolved Go type parsing and linking issues in the API reference docs generator (<code class="text-xs" style="color:var(--color-accent-secondary);">scripts/generate-shared-types.py</code>). Fixed multi-tag struct field parsing dropped by preceding <code class="text-xs" style="color:var(--color-accent-secondary);">protobuf:</code>/<code class="text-xs" style="color:var(--color-accent-secondary);">yaml:</code> tags, supported slice (<code class="text-xs" style="color:var(--color-accent-secondary);">[]string</code>), pointer, and map type aliases, restricted prefix stripping to avoid external type link collisions, and authored full Pytest regression suites.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                        <span class="text-xs px-2 py-0.5 rounded" style="background-color: var(--color-bg-dark); color: var(--color-accent-main);">Python</span>
+                        <span class="text-xs px-2 py-0.5 rounded" style="background-color: var(--color-bg-dark); color: var(--color-accent-main);">Go AST / Types</span>
+                        <span class="text-xs px-2 py-0.5 rounded" style="background-color: var(--color-bg-dark); color: var(--color-accent-main);">API Docs Generator</span>
+                        <span class="text-xs px-2 py-0.5 rounded" style="background-color: var(--color-bg-dark); color: var(--color-accent-main);">Pytest</span>
+                        <span class="text-xs px-2 py-0.5 rounded" style="background-color: var(--color-bg-dark); color: var(--color-accent-main);">Regex</span>
+                    </div>
+                </div>
+                <a href="https://github.com/kgateway-dev/kgateway.dev/pull/1090" target="_blank" rel="noopener noreferrer"
                     class="pixel-btn-3d text-xs mono-tech font-bold px-3 py-2 text-center"
                     style="background-color: var(--color-accent-secondary); color: var(--color-text-dark); text-decoration: none;">
                     View Merged PR <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
