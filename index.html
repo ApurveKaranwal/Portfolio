@@ -5,7 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfolio of Apurve Karanwal - backend and DevOps-focused engineer building APIs, job systems, developer tools, and production-minded software.">
-    <meta name="theme-color" content="#627eea">
+    <meta name="theme-color" content="#2c4241">
+    <link rel="canonical" href="https://apurve.xyz/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23142120'/%3E%3Crect x='4' y='4' width='56' height='56' rx='6' fill='%232c4241' stroke='%23fcd34d' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='36' font-weight='bold' text-anchor='middle' fill='%23fcd34d'%3EA%3C/text%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://apurve.xyz/">
+    <meta property="og:title" content="Apurve Karanwal | Backend &amp; Infrastructure Engineer">
+    <meta property="og:description" content="Portfolio of Apurve Karanwal - backend and DevOps-focused engineer building APIs, job systems, developer tools, and open-source infrastructure.">
+    <meta property="og:image" content="https://apurve.xyz/wa.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Apurve Karanwal | Backend &amp; Infrastructure Engineer">
+    <meta name="twitter:description" content="Portfolio of Apurve Karanwal - backend and DevOps-focused engineer building APIs, job systems, developer tools, and open-source infrastructure.">
+    <meta name="twitter:image" content="https://apurve.xyz/wa.png">
     <title>Apurve Karanwal</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,11 +37,11 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="min-h-screen antialiased" style="overflow: hidden;" id="main-body">
+<body class="min-h-screen antialiased" id="main-body">
 
-    <!-- Blockchain Network Background Elements -->
-    <div class="hexagon-grid" id="hexagon-grid"></div>
-    <svg style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;">
+    <!-- Background Decorative Elements -->
+    <div class="hexagon-grid" id="hexagon-grid" aria-hidden="true"></div>
+    <svg id="bg-tech-svg" aria-hidden="true" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;">
         <defs>
             <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" style="stop-color:#627eea;stop-opacity:1" />
@@ -42,38 +53,38 @@
 
 
     <!-- RESUME DOWNLOAD MODAL -->
-    <div id="resume-modal">
+    <div id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" aria-hidden="true">
         <div class="resume-container">
             <div class="resume-header">
-                <h2>RESUME DOWNLOAD </h2>
+                <h2 id="resume-modal-title">RESUME DOWNLOAD</h2>
             </div>
             <div class="resume-message" id="resume-message">
-                > Initializing resume download sequence...<br>
-                > Are you SURE you want to see how awesome I am?<br>
-                > This might change your hiring decisions!
+                &gt; Initializing resume download sequence...<br>
+                &gt; Are you SURE you want to see how awesome I am?<br>
+                &gt; This might change your hiring decisions!
             </div>
             <div class="resume-buttons">
-                <button class="resume-btn" id="resume-confirm-btn">
-                    > ABSOLUTELY! DOWNLOAD NOW
+                <button type="button" class="resume-btn" id="resume-confirm-btn">
+                    &gt; ABSOLUTELY! DOWNLOAD NOW
                 </button>
-                <button class="resume-btn" style="background: transparent; color: var(--color-accent-main); border-color: var(--color-accent-main);" id="resume-cancel-btn">
-                    > MAYBE LATER...
+                <button type="button" class="resume-btn" style="background: transparent; color: var(--color-accent-main); border-color: var(--color-accent-main);" id="resume-cancel-btn">
+                    &gt; MAYBE LATER...
                 </button>
             </div>
         </div>
     </div>
 
-    <div id="preloader">
+    <div id="preloader" aria-hidden="true">
         <div class="loader-text" id="loader-text">INITIALIZING SYSTEM...</div>
         <div class="progress-bar-container">
             <div class="progress-bar-fill" id="progress-bar"></div>
         </div>
         <div class="mono-tech text-xs mt-4" style="color:var(--color-accent-main); opacity: 0.7;" id="loader-subtext">
-            > CHECKING_MODULES...
+            &gt; CHECKING_MODULES...
         </div>
     </div>
 
-    <div class="scanline-overlay"></div>
+    <div class="scanline-overlay" aria-hidden="true"></div>
 
     <header class="p-3 sm:py-3 sm:px-6 border-b-4 header-bg sticky top-0 z-10"
         style="border-bottom-color: var(--color-accent-main) !important;">
@@ -82,7 +93,6 @@
                 class="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-1 pixel-text pixel-text-flicker"
                 style="color:var(--color-accent-main);">
                 APURVE.<span class="font-mono">DEV</span>
-                <span class="text-lg"></span>
             </a>
             <div class="flex gap-2 sm:gap-2.5 items-center flex-wrap justify-center sm:justify-end">
 
@@ -141,16 +151,18 @@
 
     <section class="p-8 sm:p-16 text-center responsive-p max-w-7xl mx-auto animated-section"
         style="animation-delay: 0ms;">
-        <img src="wa.png" alt="Profile photo of Apurve Karanwal wearing sunglasses on a track field"
-            class="w-32 h-32 mx-auto rounded-full border-4 mb-6 object-cover"
-            style="border-color:var(--color-accent-secondary); box-shadow: 4px 4px 0 var(--color-card-border);"
-            loading="lazy" />
-        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight pixel-text pixel-text-flicker hero-title-pixel">//
-            APURVE KARANWAL</h2>
+        <picture>
+            <source srcset="wa.webp" type="image/webp">
+            <img src="wa.png" alt="Profile photo of Apurve Karanwal wearing sunglasses on a track field"
+                width="128" height="128"
+                class="w-32 h-32 mx-auto rounded-full border-4 mb-6 object-cover"
+                style="border-color:var(--color-accent-secondary); box-shadow: 4px 4px 0 var(--color-card-border);"
+                loading="eager" fetchpriority="high" />
+        </picture>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight pixel-text pixel-text-flicker hero-title-pixel">//
+            APURVE KARANWAL</h1>
         <p class="max-w-xl mx-auto mt-4 text-xl mono-tech hero-subtitle-mono" id="hero-typewriter"
-            style="min-height: 3.5rem;">
-
-        </p>
+            style="min-height: 3.5rem;">&gt; [STATUS: ONLINE] Backend &amp; DevOps-Focused Engineer. Building reliable APIs, job systems, and production-minded software.</p>
         <a href="#projects"
             class="inline-flex items-center mt-8 px-8 py-3 font-extrabold text-xl rounded-lg mono-tech glitch-on-hover pixel-block-3d-cta"
             style="border-color: var(--color-card-border); background-color: var(--color-accent-secondary); color: var(--color-text-dark); box-shadow: 6px 6px 0 var(--color-card-border); font-weight:700;">
@@ -166,17 +178,191 @@
             </p>
             <div class="text-sm text-left space-y-1" style="color:var(--color-text-light);">
                 <p>STATUS: <span style="color:var(--color-accent-main);">NOMINAL</span></p>
-                <p>UPTIME: <span style="color:var(--color-accent-secondary);">74:12:05</span></p>
+                <p>SESSION_UPTIME: <span id="session-uptime" style="color:var(--color-accent-secondary);">00:00:00</span></p>
                 <p>LIVE_TIME: <span id="live-time" style="color:#60a5fa;">--:--:--</span></p>
                 <p>DATE: <span id="live-date" style="color:#60a5fa;">-- --- --</span></p>
-                <p>LOCATION: <span style="color:#c084fc;">ASIA/DELHI</span></p>
+                <p>LOCATION: <span style="color:#c084fc;">ASIA/DELHI (IST)</span></p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- STARTUP SPOTLIGHT: PREPFLOW (PREPFLOW.XYZ) -->
+    <section id="startup-prepflow" class="p-8 sm:p-16 border-t-4 responsive-p animated-section"
+        style="animation-delay: 150ms; border-top-color:var(--color-accent-secondary); background-color:var(--color-card-main);">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- Section Eyebrow & Status -->
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="mono-tech text-xs sm:text-sm font-bold tracking-widest uppercase" style="color:var(--color-accent-secondary);">
+                        // VENTURE &middot; FLAGSHIP STARTUP
+                    </span>
+                </div>
+                <span class="mono-tech text-[11px] sm:text-xs px-3 py-1 rounded font-bold tracking-wide"
+                    style="background:rgba(74, 222, 128, 0.14); color:#4ade80; border:1px solid #4ade80;">
+                    <i class="fa-solid fa-circle-dot mr-1.5"></i>PRODUCTION &middot; PREPFLOW.XYZ
+                </span>
+            </div>
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+                <div>
+                    <h3 class="text-2xl sm:text-4xl font-extrabold mb-3 pixel-text" style="color:var(--color-accent-secondary);">
+                        [STARTUP] PREPFLOW
+                    </h3>
+                    <p class="max-w-3xl text-sm sm:text-base mono-tech leading-relaxed" style="color:var(--color-text-light); opacity:0.92;">
+                        AI Technical Interview Simulator, Deterministic Resume Intelligence &amp; Recruiter Hiring Platform &mdash; evolved from PrepAI into a multi-portal SaaS deployed on <strong style="color:var(--color-accent-secondary);">prepflow.xyz</strong>.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <a href="https://prepflow.xyz" target="_blank" rel="noopener noreferrer" class="startup-portal-chip">
+                        <i class="fa-solid fa-globe text-[10px]"></i> prepflow.xyz
+                    </a>
+                    <a href="https://candidate.prepflow.xyz" target="_blank" rel="noopener noreferrer" class="startup-portal-chip">
+                        <i class="fa-solid fa-user-astronaut text-[10px]"></i> candidate.prepflow.xyz
+                    </a>
+                    <a href="https://recruiter.prepflow.xyz" target="_blank" rel="noopener noreferrer" class="startup-portal-chip">
+                        <i class="fa-solid fa-building text-[10px]"></i> recruiter.prepflow.xyz
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Executive Showcase Container -->
+            <div class="startup-shell p-5 sm:p-8">
+
+                <!-- KPI / Scale Strip (Factual from Architecture) -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-7">
+                    <div class="startup-kpi">
+                        <p class="pixel-text text-lg sm:text-xl mb-1.5" style="color:var(--color-accent-secondary);">24</p>
+                        <p class="mono-tech text-[11px] font-bold" style="color:var(--color-text-light);">Languages Supported</p>
+                        <p class="mono-tech text-[10px]" style="color:var(--color-accent-main); opacity:0.8;">12 full-duplex voice</p>
+                    </div>
+                    <div class="startup-kpi">
+                        <p class="pixel-text text-lg sm:text-xl mb-1.5" style="color:var(--color-accent-secondary);">3+1</p>
+                        <p class="mono-tech text-[11px] font-bold" style="color:var(--color-text-light);">Production Portals</p>
+                        <p class="mono-tech text-[10px]" style="color:var(--color-accent-main); opacity:0.8;">Apex, Candidate, Recruiter &amp; Founder</p>
+                    </div>
+                    <div class="startup-kpi">
+                        <p class="pixel-text text-lg sm:text-xl mb-1.5" style="color:var(--color-accent-secondary);">8-DIM</p>
+                        <p class="mono-tech text-[11px] font-bold" style="color:var(--color-text-light);">Deterministic ATS</p>
+                        <p class="mono-tech text-[10px]" style="color:var(--color-accent-main); opacity:0.8;">No hallucinated scores</p>
+                    </div>
+                    <div class="startup-kpi">
+                        <p class="pixel-text text-lg sm:text-xl mb-1.5" style="color:var(--color-accent-secondary);">91</p>
+                        <p class="mono-tech text-[11px] font-bold" style="color:var(--color-text-light);">Automated Test Suites</p>
+                        <p class="mono-tech text-[10px]" style="color:var(--color-accent-main); opacity:0.8;">Backend &amp; frontend verified</p>
+                    </div>
+                </div>
+
+                <!-- 4 Core Product Pillars (2x2 Balanced Grid) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-7">
+
+                    <!-- Pillar 1: Voice Copilot & Technical Interviews -->
+                    <div class="startup-pillar">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="mono-tech text-xs font-bold uppercase tracking-wider" style="color:var(--color-accent-secondary);">
+                                <i class="fa-solid fa-microphone-lines mr-1.5"></i> 01 // Voice &amp; Code Interviews
+                            </span>
+                            <span class="mono-tech text-[10px] px-1.5 py-0.5 rounded" style="background:rgba(96,165,250,0.14); color:#93c5fd; border:1px solid rgba(96,165,250,0.4);">CANDIDATE</span>
+                        </div>
+                        <p class="mono-tech text-xs sm:text-[13px] leading-relaxed mb-3" style="color:var(--color-text-light); opacity:0.9;">
+                            Real-time multilingual voice mock interviews with natural turn-taking, echo suppression, seamless reconnects, and private browser-only practice audio replay.
+                        </p>
+                        <ul class="mono-tech text-[11px] space-y-1" style="color:var(--color-accent-main); opacity:0.9;">
+                            <li>&gt; GitHub &amp; resume-grounded interviews across seniority levels</li>
+                            <li>&gt; Multi-language coding sandbox with complexity &amp; edge-case checks</li>
+                            <li>&gt; Real-time client-side face &amp; gaze attention tracking</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pillar 2: Deterministic Resume Analyzer & Studio -->
+                    <div class="startup-pillar">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="mono-tech text-xs font-bold uppercase tracking-wider" style="color:var(--color-accent-secondary);">
+                                <i class="fa-solid fa-file-shield mr-1.5"></i> 02 // Resume Intelligence &amp; Studio
+                            </span>
+                            <span class="mono-tech text-[10px] px-1.5 py-0.5 rounded" style="background:rgba(74,222,128,0.12); color:#4ade80; border:1px solid rgba(74,222,128,0.4);">ZERO HALLUCINATION</span>
+                        </div>
+                        <p class="mono-tech text-xs sm:text-[13px] leading-relaxed mb-3" style="color:var(--color-text-light); opacity:0.9;">
+                            Calibrated 8-dimension ATS resume scoring, an X-Ray inspector, multi-role compatibility radar, and instant zero-rescan handoff into a live split-screen Resume Studio.
+                        </p>
+                        <ul class="mono-tech text-[11px] space-y-1" style="color:var(--color-accent-main); opacity:0.9;">
+                            <li>&gt; Zero-fabrication editing that stays grounded in your real experience</li>
+                            <li>&gt; 50-level undo/redo, version history &amp; fact-bound STAR rewrites</li>
+                            <li>&gt; Exports: PDF, DOCX, JSON Resume, Markdown &amp; ATS Plain Text</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pillar 3: Recruiter Portal, Integrity & Evidence -->
+                    <div class="startup-pillar">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="mono-tech text-xs font-bold uppercase tracking-wider" style="color:var(--color-accent-secondary);">
+                                <i class="fa-solid fa-shield-halved mr-1.5"></i> 03 // Recruiter CRM &amp; Integrity
+                            </span>
+                            <span class="mono-tech text-[10px] px-1.5 py-0.5 rounded" style="background:rgba(192,132,252,0.14); color:#d8b4fe; border:1px solid rgba(192,132,252,0.4);">B2B SAAS</span>
+                        </div>
+                        <p class="mono-tech text-xs sm:text-[13px] leading-relaxed mb-3" style="color:var(--color-text-light); opacity:0.9;">
+                            Organization-scoped hiring workspace with a 6-stage Kanban pipeline, public shareable requisitions, bulk screening, candidate comparisons, and a server-side 0&ndash;100 Integrity Score across take-homes and live interviews.
+                        </p>
+                        <ul class="mono-tech text-[11px] space-y-1" style="color:var(--color-accent-main); opacity:0.9;">
+                            <li>&gt; Hidden test grading, runtime benchmarks &amp; leaderboards</li>
+                            <li>&gt; Scrubbable 1&times;/2&times;/4&times; code replay with tab/paste event markers</li>
+                            <li>&gt; One-click unified Candidate Evidence Dossier PDFs</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pillar 4: Career Agent, Billing & Founder Cockpit -->
+                    <div class="startup-pillar">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="mono-tech text-xs font-bold uppercase tracking-wider" style="color:var(--color-accent-secondary);">
+                                <i class="fa-solid fa-layer-group mr-1.5"></i> 04 // Career Agent &amp; Platform
+                            </span>
+                            <span class="mono-tech text-[10px] px-1.5 py-0.5 rounded" style="background:rgba(252,211,77,0.14); color:var(--color-accent-secondary); border:1px solid rgba(252,211,77,0.4);">END-TO-END</span>
+                        </div>
+                        <p class="mono-tech text-xs sm:text-[13px] leading-relaxed mb-3" style="color:var(--color-text-light); opacity:0.9;">
+                            Automated job matching, adaptive prep roadmaps, and outreach workflows backed by a unified INR/USD credit wallet, first-party Google sign-in, and an internal Founder Telemetry Cockpit.
+                        </p>
+                        <ul class="mono-tech text-[11px] space-y-1" style="color:var(--color-accent-main); opacity:0.9;">
+                            <li>&gt; Safe credit reservations with automatic refunds on failed runs</li>
+                            <li>&gt; Strict portal isolation, promo codes &amp; public apply flows</li>
+                            <li>&gt; Live KPIs, resumes vault, audit logs &amp; CSV exports</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Action CTA Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t" style="border-color:rgba(184, 224, 224, 0.18);">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="https://prepflow.xyz" target="_blank" rel="noopener noreferrer"
+                            class="pixel-btn-3d text-xs sm:text-sm mono-tech font-bold px-5 py-2.5 inline-flex items-center gap-2"
+                            style="background-color: var(--color-accent-secondary); color: var(--color-text-dark); text-decoration: none;">
+                            <i class="fa-solid fa-rocket"></i> Launch prepflow.xyz <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                        <a href="https://candidate.prepflow.xyz" target="_blank" rel="noopener noreferrer"
+                            class="pixel-btn-3d text-xs sm:text-sm mono-tech font-bold px-4 py-2.5 inline-flex items-center gap-2"
+                            style="background-color: var(--color-card-main); color: var(--color-text-light); border-color: var(--color-accent-main); text-decoration: none;">
+                            <i class="fa-solid fa-laptop-code"></i> Candidate Portal
+                        </a>
+                        <a href="https://recruiter.prepflow.xyz" target="_blank" rel="noopener noreferrer"
+                            class="pixel-btn-3d text-xs sm:text-sm mono-tech font-bold px-4 py-2.5 inline-flex items-center gap-2"
+                            style="background-color: var(--color-card-main); color: var(--color-text-light); border-color: var(--color-accent-main); text-decoration: none;">
+                            <i class="fa-solid fa-briefcase"></i> Recruiter Portal
+                        </a>
+                    </div>
+                    <span class="mono-tech text-xs font-bold inline-flex items-center gap-1.5"
+                        style="color: var(--color-accent-main); opacity: 0.85;">
+                        <i class="fa-solid fa-lock text-[11px]"></i> Proprietary &middot; Private Source
+                    </span>
+                </div>
 
             </div>
         </div>
     </section>
 
     <!-- LFX MENTORSHIP / CNCF KMESH SPOTLIGHT -->
-    <section id="lfx-spotlight" class="p-8 sm:p-16 border-t-4 section-border responsive-p animated-section"
+    <section id="lfx-spotlight" class="p-8 sm:p-16 border-t-4 responsive-p animated-section"
         style="animation-delay: 200ms; border-top-color:var(--color-accent-secondary);">
         <div class="max-w-7xl mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
@@ -314,38 +500,13 @@
         </div>
     </section>
 
-    <section id="projects" class="p-8 sm:p-16 border-t-4 section-border responsive-p animated-section"
+    <section id="projects" class="p-8 sm:p-16 border-t-4 responsive-p animated-section"
         style="animation-delay: 300ms; border-top-color:var(--color-accent-secondary);">
         <h3 class="text-2xl sm:text-3xl font-bold mb-12 text-center pixel-text pixel-text-flicker"
             style="color:var(--color-accent-main);">[PROJECTS] FEATURED BUILDS </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            
-            <!-- 1. PrepAI -->
-            <div class="p-6 rounded-lg transition-all duration-200 project-card flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <h4 class="text-xl font-bold pixel-text" style="color:var(--color-accent-secondary);">PrepAI</h4>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded mono-tech" style="background:rgba(252, 211, 77, 0.15); color:var(--color-accent-secondary); border:1px solid var(--color-accent-secondary);">AI PLATFORM</span>
-                    </div>
-                    <p class="text-sm mt-2 mb-4 mono-tech leading-relaxed" style="color:var(--color-text-light); opacity:0.85;">
-                        // Full-stack technical interview platform featuring a real-time polyglot code execution sandbox, Python AST Big-O complexity analysis, bi-directional WebSocket voice copilot, and automated ATS application workflows.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="text-xs px-2 py-0.5 rounded mono-tech" style="background:var(--color-bg-dark); color:var(--color-accent-main);">Next.js</span>
-                        <span class="text-xs px-2 py-0.5 rounded mono-tech" style="background:var(--color-bg-dark); color:var(--color-accent-main);">FastAPI</span>
-                        <span class="text-xs px-2 py-0.5 rounded mono-tech" style="background:var(--color-bg-dark); color:var(--color-accent-main);">PostgreSQL</span>
-                        <span class="text-xs px-2 py-0.5 rounded mono-tech" style="background:var(--color-bg-dark); color:var(--color-accent-main);">WebSockets</span>
-                        <span class="text-xs px-2 py-0.5 rounded mono-tech" style="background:var(--color-bg-dark); color:var(--color-accent-main);">AST Sandbox</span>
-                    </div>
-                </div>
-                <a href="https://github.com/ApurveKaranwal/PrepAI" target="_blank" rel="noopener noreferrer"
-                    class="inline-block self-start mt-2 px-4 py-2 text-sm rounded mono-tech pixel-btn-3d"
-                    style="border-color:var(--color-card-border); background-color:var(--color-accent-secondary); color:var(--color-text-dark); font-weight:700;">
-                    > VIEW_REPOSITORY <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
-                </a>
-            </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
 
-            <!-- 2. DRISHTI-MRPL -->
+            <!-- 1. DRISHTI-MRPL -->
             <div class="p-6 rounded-lg transition-all duration-200 project-card flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-2">
@@ -373,7 +534,7 @@
                 </div>
             </div>
 
-            <!-- 3. waketheFUp -->
+            <!-- 2. waketheFUp -->
             <div class="p-6 rounded-lg transition-all duration-200 project-card flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-2">
@@ -398,7 +559,7 @@
                 </a>
             </div>
 
-            <!-- 4. mdfmt -->
+            <!-- 3. mdfmt -->
             <div class="p-6 rounded-lg transition-all duration-200 project-card flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-2">
@@ -423,7 +584,7 @@
                 </a>
             </div>
 
-            <!-- 5. PNGProtect -->
+            <!-- 4. PNGProtect -->
             <div class="p-6 rounded-lg transition-all duration-200 project-card flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-2">
@@ -451,7 +612,7 @@
         </div>
     </section>
 
-    <section id="academic-projects" class="p-8 sm:p-16 border-t-4 section-border responsive-p animated-section"
+    <section id="academic-projects" class="p-8 sm:p-16 border-t-4 responsive-p animated-section"
         style="animation-delay: 500ms; border-top-color:var(--color-accent-secondary); background-color:var(--color-card-main);">
         <div class="max-w-7xl mx-auto">
             <h3 class="text-2xl sm:text-3xl font-bold mb-10 text-center pixel-text pixel-text-flicker"
@@ -548,7 +709,7 @@
     </section>
 
 
-    <section id="more-projects" class="p-8 sm:p-16 border-t-4 section-border responsive-p animated-section"
+    <section id="more-projects" class="p-8 sm:p-16 border-t-4 responsive-p animated-section"
         style="animation-delay: 600ms; border-top-color:var(--color-accent-main);">
         <h3 class="text-2xl sm:text-3xl font-bold mb-12 text-center pixel-text pixel-text-flicker"
             style="color:var(--color-accent-main);">[LAB_BUILDS] EMBEDDED SYSTEMS</h3>
@@ -561,42 +722,42 @@
             <div class="project-bullet color-green pixel-block-3d">
                 <span class="project-bullet-title-green">// Women Safety System</span>
                 <p class="text-sm mt-2 mono-tech" style="color:var(--color-text-light); opacity:0.8;">Tracks live
-                    latitude, longitude, speed, and direction. Displays live location on a map of India using **NodeMCU
-                    and GPS** for emergency monitoring and location alerts.</p>
+                    latitude, longitude, speed, and direction. Displays live location on a map of India using <strong>NodeMCU
+                    and GPS</strong> for emergency monitoring and location alerts.</p>
             </div>
 
             <div class="project-bullet color-red pixel-block-3d">
                 <span class="project-bullet-title-red">// Alcohol Detection System</span>
                 <p class="text-sm mt-2 mono-tech" style="color:var(--color-text-light); opacity:0.8;">Safety system that
-                    prevents a car from starting if the driver is intoxicated, leveraging an **Arduino microcontroller**
-                    and a precise **MQ3 alcohol sensor**.</p>
+                    prevents a car from starting if the driver is intoxicated, leveraging an <strong>Arduino microcontroller</strong>
+                    and a precise <strong>MQ3 alcohol sensor</strong>.</p>
             </div>
 
             <div class="project-bullet color-yellow pixel-block-3d">
                 <span class="project-bullet-title-yellow">// Smart Plant Monitoring System</span>
                 <p class="text-sm mt-2 mono-tech" style="color:var(--color-text-light); opacity:0.8;">Monitors
-                    temperature, humidity, and soil moisture, waters plants automatically, detects intruders via **PIR
-                    sensor**, and sends alerts to mobile.</p>
+                    temperature, humidity, and soil moisture, waters plants automatically, detects intruders via <strong>PIR
+                    sensor</strong>, and sends alerts to mobile.</p>
             </div>
 
             <div class="project-bullet color-blue pixel-block-3d">
                 <span class="project-bullet-title-blue">// Bluetooth Remote Control Car</span>
                 <p class="text-sm mt-2 mono-tech" style="color:var(--color-text-light); opacity:0.8;">A versatile
                     remote-controlled vehicle project managed entirely via a mobile phone application utilizing a
-                    **Bluetooth communication module**.</p>
+                    <strong>Bluetooth communication module</strong>.</p>
             </div>
 
             <div class="project-bullet color-orange pixel-block-3d">
                 <span class="project-bullet-title-orange">// Keypad Door Unlock System</span>
                 <p class="text-sm mt-2 mono-tech" style="color:var(--color-text-light); opacity:0.8;">A physical
                     security system that grants access with a correct PIN input and automatically locks the door using
-                    **Arduino** and a solenoid lock.</p>
+                    <strong>Arduino</strong> and a solenoid lock.</p>
             </div>
 
             <div class="project-bullet color-purple pixel-block-3d">
                 <span class="project-bullet-title-purple">// Awaken Driver Glasses</span>
                 <p class="text-sm mt-2 mono-tech" style="color:var(--color-text-light); opacity:0.8;">Innovative glasses
-                    that **vibrate** if the driver's eyes remain closed for more than 10 seconds, serving as a critical
+                    that <strong>vibrate</strong> if the driver's eyes remain closed for more than 10 seconds, serving as a critical
                     alert to prevent drowsy driving accidents.</p>
             </div>
 
@@ -604,7 +765,7 @@
     </section>
 
     <!-- HELA LABS AMBASSADOR SECTION -->
-    <section id="ambassador-role" class="p-8 sm:p-16 border-t-4 section-border responsive-p animated-section"
+    <section id="ambassador-role" class="p-8 sm:p-16 border-t-4 responsive-p animated-section"
         style="border-top-color:var(--color-accent-secondary); background-color:var(--color-bg-dark);">
         <div class="max-w-7xl mx-auto">
             <div class="grid md:grid-cols-3 gap-8 items-center p-8 rounded-lg pixel-block-3d ambassador-card"
@@ -656,7 +817,7 @@
         </div>
     </section>
 
-    <section class="p-8 sm:p-16 border-t-4 section-border responsive-p animated-section" id="experience"
+    <section class="p-8 sm:p-16 border-t-4 responsive-p animated-section" id="experience"
         style="animation-delay: 800ms; border-top-color:var(--color-accent-secondary); background-color:var(--color-card-main);">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
             <div>
@@ -728,7 +889,7 @@
         </div>
     </section>
 
-    <section class="p-8 sm:p-16 border-t-4 section-border responsive-p animated-section" id="education"
+    <section class="p-8 sm:p-16 border-t-4 responsive-p animated-section" id="education"
         style="animation-delay: 1000ms; border-top-color:var(--color-accent-main);">
         <div class="max-w-7xl mx-auto">
             <h3 class="text-2xl sm:text-3xl font-bold mb-10 pixel-text pixel-text-flicker"
@@ -759,7 +920,7 @@
     </section>
 
     <!-- BLOG SECTION -->
-    <section id="blogs" class="p-8 sm:p-16 border-t-4 section-border responsive-p animated-section"
+    <section id="blogs" class="p-8 sm:p-16 border-t-4 responsive-p animated-section"
         style="animation-delay: 1100ms; border-top-color:var(--color-accent-secondary);">
         <h3 class="text-2xl sm:text-3xl font-bold mb-12 text-center pixel-text pixel-text-flicker"
             style="color:var(--color-accent-secondary);">[ARTICLES] MEDIUM_STORIES</h3>
@@ -829,14 +990,14 @@
 
 
     <!-- CUSTOM CURSOR -->
-    <div id="custom-cursor"></div>
-    <div id="cursor-trail"></div>
+    <div id="custom-cursor" aria-hidden="true"></div>
+    <div id="cursor-trail" aria-hidden="true"></div>
 
     <!-- SPIDERWEB CANVAS -->
-    <canvas id="spiderweb-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-3;pointer-events:none;opacity:0.6;"></canvas>
+    <canvas id="spiderweb-canvas" aria-hidden="true" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-3;pointer-events:none;opacity:0.6;"></canvas>
 
     <!-- CYBER SKULL CENTERPIECE -->
-    <div id="cyber-skull-container">
+    <div id="cyber-skull-container" aria-hidden="true">
         <i id="cyber-skull" class="fa-solid fa-skull"></i>
     </div>
 

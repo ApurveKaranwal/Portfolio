@@ -5,7 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Open Source Contributions by Apurve Karanwal - Verified merged pull requests across JSON Schema Org, Apple, Project-HAMi, KGateway, and open ecosystems.">
-    <meta name="theme-color" content="#627eea">
+    <meta name="theme-color" content="#2c4241">
+    <link rel="canonical" href="https://apurve.xyz/contributions.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23142120'/%3E%3Crect x='4' y='4' width='56' height='56' rx='6' fill='%232c4241' stroke='%23fcd34d' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='36' font-weight='bold' text-anchor='middle' fill='%23fcd34d'%3EA%3C/text%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://apurve.xyz/contributions.html">
+    <meta property="og:title" content="Open Source Contributions | Apurve Karanwal">
+    <meta property="og:description" content="Verified merged pull requests by Apurve Karanwal across JSON Schema Org, Apple, Project-HAMi, KGateway, and open ecosystems.">
+    <meta property="og:image" content="https://apurve.xyz/wa.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Open Source Contributions | Apurve Karanwal">
+    <meta name="twitter:description" content="Verified merged pull requests by Apurve Karanwal across JSON Schema Org, Apple, Project-HAMi, KGateway, and open ecosystems.">
+    <meta name="twitter:image" content="https://apurve.xyz/wa.png">
     <title>Open Source Contributions | Apurve Karanwal</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,9 +36,9 @@
 
 <body class="min-h-screen antialiased" id="main-body">
 
-    <!-- Blockchain Network Background Elements -->
-    <div class="hexagon-grid" id="hexagon-grid"></div>
-    <svg style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;">
+    <!-- Background Decorative Elements -->
+    <div class="hexagon-grid" id="hexagon-grid" aria-hidden="true"></div>
+    <svg id="bg-tech-svg" aria-hidden="true" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;">
         <defs>
             <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" style="stop-color:#627eea;stop-opacity:1" />
@@ -37,13 +48,13 @@
     </svg>
 
     <!-- Custom Cursor -->
-    <div id="custom-cursor"></div>
-    <div id="cursor-trail"></div>
+    <div id="custom-cursor" aria-hidden="true"></div>
+    <div id="cursor-trail" aria-hidden="true"></div>
 
     <!-- Spiderweb Interactive Canvas -->
-    <canvas id="spiderweb-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></canvas>
+    <canvas id="spiderweb-canvas" aria-hidden="true" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -3; opacity: 0.6;"></canvas>
 
-    <div class="scanline-overlay"></div>
+    <div class="scanline-overlay" aria-hidden="true"></div>
 
     <!-- HEADER / NAVIGATION -->
     <header class="p-3 sm:py-3 sm:px-6 border-b-4 header-bg sticky top-0 z-10"
@@ -84,9 +95,9 @@
                     <span class="hidden lg:inline mono-tech">LinkedIn</span>
                 </a>
 
-                <button id="copy-page-link-btn"
+                <button type="button" id="copy-page-link-btn"
                     class="text-xs sm:text-sm rounded pixel-btn-3d flex items-center gap-1.5" aria-label="Copy Page URL for Resume"
-                    style="border-color: var(--color-card-border); background-color: #10b981; color: #ffffff; font-weight: 700;">
+                    style="border-color: var(--color-card-border); background-color: #047857; color: #ffffff; font-weight: 700;">
                     <i class="fa-solid fa-link text-base sm:text-lg" style="color:#ffffff;"></i>
                     <span id="copy-link-text" class="hidden sm:inline mono-tech">Copy Link</span>
                 </button>
@@ -110,10 +121,23 @@
         <p class="max-w-3xl mx-auto mt-4 text-base sm:text-xl mono-tech" style="color: var(--color-text-light); opacity: 0.85;">
             Public log of verified merged pull requests, core engine fixes, cross-platform patches, and infrastructure documentation.
         </p>
+
+        <!-- Category Filter Bar -->
+        <div class="mt-8 flex flex-wrap justify-center gap-2.5" role="group" aria-label="Filter pull requests by category">
+            <button type="button" class="pr-filter-btn active" data-pr-filter="all" aria-pressed="true">All (22)</button>
+            <button type="button" class="pr-filter-btn" data-pr-filter="kgateway" aria-pressed="false">kgateway (11)</button>
+            <button type="button" class="pr-filter-btn" data-pr-filter="json-schema" aria-pressed="false">JSON Schema (7)</button>
+            <button type="button" class="pr-filter-btn" data-pr-filter="apple" aria-pressed="false">Apple (2)</button>
+            <button type="button" class="pr-filter-btn" data-pr-filter="hami" aria-pressed="false">Project-HAMi (1)</button>
+            <button type="button" class="pr-filter-btn" data-pr-filter="devtools" aria-pressed="false">Dev Tools (1)</button>
+        </div>
+        <p id="pr-visible-count" class="mt-3 text-xs mono-tech" style="color: var(--color-accent-main); opacity: 0.9;" aria-live="polite">
+            Showing 22 of 22 merged PRs
+        </p>
     </section>
 
     <!-- SECTION 1: WEB SPECIFICATIONS & STANDARDS -->
-    <section class="p-6 sm:p-12 max-w-7xl mx-auto animated-section">
+    <section class="p-6 sm:p-12 max-w-7xl mx-auto animated-section" data-pr-category="json-schema">
         <div class="flex items-center gap-3 mb-6 pb-2 border-b-2" style="border-color: var(--color-accent-main);">
             <i class="fa-solid fa-code text-3xl" style="color: var(--color-accent-secondary);"></i>
             <h2 class="text-xl sm:text-2xl font-bold pixel-text" style="color: var(--color-accent-secondary);">
@@ -124,7 +148,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             <!-- PR 1: json-schema-spec #1761 -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -154,7 +178,7 @@
             </div>
 
             <!-- PR 2: json-schema-spec #1757 -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -165,7 +189,7 @@
                         json-schema-org/json-schema-spec
                     </h3>
                     <p class="text-sm font-semibold mb-2" style="color: var(--color-text-light);">
-                        fix(scripts): replace semicolon with && in lint script for cross-platform execution
+                        fix(scripts): replace semicolon with &amp;&amp; in lint script for cross-platform execution
                     </p>
                     <p class="text-xs mb-4 opacity-80 leading-relaxed" style="color: var(--color-text-light);">
                         Resolved cross-platform linting failure on Windows environment shells by refactoring script commands.
@@ -184,7 +208,7 @@
             </div>
 
             <!-- PR 3: json-schema-spec #1747 -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -214,7 +238,7 @@
             </div>
 
             <!-- PR 4: json-schema-website #2442 -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -243,7 +267,7 @@
             </div>
 
             <!-- PR 5: json-schema-spec #1736 -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -272,7 +296,7 @@
             </div>
 
             <!-- PR 6: json-schema-website #2459 -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -302,7 +326,7 @@
             </div>
 
             <!-- PR 7: JSON-Schema-Test-Suite #1192 -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -336,7 +360,7 @@
     </section>
 
     <!-- SECTION 2: APPLE MACHINE LEARNING ECOSYSTEM -->
-    <section class="p-6 sm:p-12 max-w-7xl mx-auto animated-section">
+    <section class="p-6 sm:p-12 max-w-7xl mx-auto animated-section" data-pr-category="apple">
         <div class="flex items-center gap-3 mb-6 pb-2 border-b-2" style="border-color: var(--color-accent-main);">
             <i class="fa-brands fa-apple text-3xl" style="color: var(--color-accent-secondary);"></i>
             <h2 class="text-xl sm:text-2xl font-bold pixel-text" style="color: var(--color-accent-secondary);">
@@ -347,7 +371,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             <!-- Apple CoreMLTools -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -377,7 +401,7 @@
             </div>
 
             <!-- Apple Embedding Atlas Docs -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -409,7 +433,7 @@
     </section>
 
     <!-- SECTION 3: HETEROGENEOUS AI & GPU VIRTUALIZATION -->
-    <section class="p-6 sm:p-12 max-w-7xl mx-auto animated-section">
+    <section class="p-6 sm:p-12 max-w-7xl mx-auto animated-section" data-pr-category="hami">
         <div class="flex items-center gap-3 mb-6 pb-2 border-b-2" style="border-color: var(--color-accent-main);">
             <i class="fa-solid fa-microchip text-3xl" style="color: var(--color-accent-secondary);"></i>
             <h2 class="text-xl sm:text-2xl font-bold pixel-text" style="color: var(--color-accent-secondary);">
@@ -420,7 +444,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             <!-- Project-HAMi Virtualization Protocol Docs -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -454,7 +478,7 @@
     </section>
 
     <!-- SECTION 4: CLOUD & API GATEWAY INFRASTRUCTURE -->
-    <section class="p-6 sm:p-12 max-w-7xl mx-auto animated-section">
+    <section class="p-6 sm:p-12 max-w-7xl mx-auto animated-section" data-pr-category="kgateway">
         <div class="flex items-center gap-3 mb-6 pb-2 border-b-2" style="border-color: var(--color-accent-main);">
             <i class="fa-solid fa-network-wired text-3xl" style="color: var(--color-accent-secondary);"></i>
             <h2 class="text-xl sm:text-2xl font-bold pixel-text" style="color: var(--color-accent-secondary);">
@@ -464,7 +488,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- KGateway Core Engine -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -493,8 +517,38 @@
                 </a>
             </div>
 
+            <!-- KGateway Stale Breadcrumb CSS & Duplicate Landing H1 Fix -->
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
+                style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-bold px-2 py-0.5 rounded" style="background-color:rgba(74, 222, 128, 0.15); color:#4ade80; border:1px solid #4ade80;">MERGED</span>
+                        <span class="text-xs font-bold" style="color:var(--color-accent-main);">PR #1223</span>
+                    </div>
+                    <h3 class="font-extrabold block mb-2 text-lg" style="color:var(--color-accent-secondary);">
+                        kgateway-dev/kgateway.dev
+                    </h3>
+                    <p class="text-sm font-semibold mb-2" style="color: var(--color-text-light);">
+                        Remove stale breadcrumb CSS rule and fix duplicate landing H1 (#1220)
+                    </p>
+                    <p class="text-xs mb-4 opacity-80 leading-relaxed" style="color: var(--color-text-light);">
+                        Removed the obsolete <code class="text-xs" style="color:var(--color-accent-secondary);">#content &gt; div:first-child &gt; *:nth-child(-n + 2)</code> hiding rule in <code class="text-xs" style="color:var(--color-accent-secondary);">custom.css</code> so breadcrumbs stay intact and <code class="text-xs" style="color:var(--color-accent-secondary);">/docs/envoy/</code> no longer hides its heading. Deduplicated the markdown H1, added the page description, and updated the landing layout to render a single semantic <code class="text-xs" style="color:var(--color-accent-secondary);">&lt;h1&gt;</code>.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                        <span class="text-xs px-2 py-0.5 rounded" style="background-color: var(--color-bg-dark); color: var(--color-accent-main);">CSS</span>
+                        <span class="text-xs px-2 py-0.5 rounded" style="background-color: var(--color-bg-dark); color: var(--color-accent-main);">Hugo Templates</span>
+                        <span class="text-xs px-2 py-0.5 rounded" style="background-color: var(--color-bg-dark); color: var(--color-accent-main);">Accessibility / SEO</span>
+                    </div>
+                </div>
+                <a href="https://github.com/kgateway-dev/kgateway.dev/pull/1223" target="_blank" rel="noopener noreferrer"
+                    class="pixel-btn-3d text-xs mono-tech font-bold px-3 py-2 text-center"
+                    style="background-color: var(--color-accent-secondary); color: var(--color-text-dark); text-decoration: none;">
+                    View Merged PR <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                </a>
+            </div>
+
             <!-- KGateway Tag Resolution & Peeled/Alpha Tag Fix -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -526,7 +580,7 @@
             </div>
 
             <!-- KGateway Grafana URLs & 404 Client Router Fix -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -557,7 +611,7 @@
             </div>
 
             <!-- KGateway Cloudflare Redirects Consolidation -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -588,7 +642,7 @@
             </div>
 
             <!-- KGateway Docker Command & Egress Post Fix -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -618,7 +672,7 @@
             </div>
 
             <!-- KGateway Playwright Test Versioning & Pytest Regression -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -649,7 +703,7 @@
             </div>
 
             <!-- KGateway OAuth2/OIDC -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -679,7 +733,7 @@
             </div>
 
             <!-- KGateway Windows Generator Fix -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -709,7 +763,7 @@
             </div>
 
             <!-- KGateway Upgrade Guide -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -738,7 +792,7 @@
             </div>
 
             <!-- KGateway Typos & Docs -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -770,7 +824,7 @@
     </section>
 
     <!-- SECTION 5: DEVELOPER TOOLS & ECOSYSTEMS -->
-    <section class="p-6 sm:p-12 max-w-7xl mx-auto animated-section mb-12">
+    <section class="p-6 sm:p-12 max-w-7xl mx-auto animated-section mb-12" data-pr-category="devtools">
         <div class="flex items-center gap-3 mb-6 pb-2 border-b-2" style="border-color: var(--color-accent-main);">
             <i class="fa-solid fa-terminal text-3xl" style="color: var(--color-accent-secondary);"></i>
             <h2 class="text-xl sm:text-2xl font-bold pixel-text" style="color: var(--color-accent-secondary);">
@@ -781,7 +835,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             <!-- FOSS Community Progress Tracker -->
-            <div class="p-6 rounded-md mono-tech pixel-block-3d flex flex-col justify-between"
+            <div class="p-6 rounded-md mono-tech pixel-block-3d pr-card flex flex-col justify-between"
                 style="border-color: var(--color-accent-main); background-color: var(--color-card-main); box-shadow: 4px 4px 0 var(--color-card-border);">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
@@ -795,7 +849,7 @@
                         feat: replace os.system with subprocess.run and add npm install check
                     </p>
                     <p class="text-xs mb-4 opacity-80 leading-relaxed" style="color: var(--color-text-light);">
-                        Refactored unsafe shell invocation (`os.system`) to secure `subprocess.run` execution with automated NPM installation environment checks.
+                        Refactored unsafe shell invocation (<code class="text-xs" style="color:var(--color-accent-secondary);">os.system</code>) to secure <code class="text-xs" style="color:var(--color-accent-secondary);">subprocess.run</code> execution with automated NPM installation environment checks.
                     </p>
                     <div class="flex flex-wrap gap-1.5 mb-4">
                         <span class="text-xs px-2 py-0.5 rounded" style="background-color: var(--color-bg-dark); color: var(--color-accent-main);">Python Security</span>
@@ -829,29 +883,6 @@
     </footer>
 
     <script src="script.js"></script>
-
-    <script>
-        // Copy Page Link functionality for Resume Attachment
-        const copyBtn = document.getElementById("copy-page-link-btn");
-        const copyText = document.getElementById("copy-link-text");
-        if (copyBtn && copyText) {
-            copyBtn.addEventListener("click", () => {
-                const targetUrl = window.location.origin + window.location.pathname;
-                navigator.clipboard.writeText(targetUrl).then(() => {
-                    copyText.textContent = "LINK COPIED!";
-                    copyBtn.style.backgroundColor = "var(--color-accent-secondary)";
-                    copyBtn.style.color = "var(--color-text-dark)";
-                    setTimeout(() => {
-                        copyText.textContent = "Copy Page Link";
-                        copyBtn.style.backgroundColor = "#10b981";
-                        copyBtn.style.color = "#ffffff";
-                    }, 2500);
-                }).catch(err => {
-                    console.error("Copy failed", err);
-                });
-            });
-        }
-    </script>
 </body>
 
 </html>
